@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registro de Usuario | MiProyectoWeb</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <a href="index.html" class="brand">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+          <polyline points="2 17 12 22 22 17"></polyline>
+          <polyline points="2 12 12 17 22 12"></polyline>
+        </svg>
+        <span>MiProyectoWeb</span>
+      </a>
+      <a href="index.html" class="back-link">← Volver al inicio</a>
+    </div>
+  </header>
+
+  <main class="auth-wrapper">
+    <section class="auth-card auth-card-wide" aria-labelledby="registerTitle">
+      <div class="auth-header">
+        <h1 id="registerTitle">Crear una cuenta</h1>
+        <p>Completa tus datos personales para registrarte en la plataforma.</p>
+      </div>
+
+      <div id="formAlert" class="alert hidden" role="alert"></div>
+
+      <form id="registerForm" novalidate>
+        <!-- Nombre y Apellidos -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nombre">Nombre <span class="required">*</span></label>
+            <div class="input-wrapper">
+              <svg class="input-icon-left" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+              <input type="text" id="nombre" name="nombre" class="has-left-icon" placeholder="Ej. Ana" required autocomplete="given-name" />
+            </div>
+            <span class="error-msg" id="error-nombre" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="apellidos">Apellidos <span class="required">*</span></label>
+            <div class="input-wrapper">
+              <input type="text" id="apellidos" name="apellidos" placeholder="Ej. García López" required autocomplete="family-name" />
+            </div>
+            <span class="error-msg" id="error-apellidos" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <!-- Correo electrónico -->
+        <div class="form-group">
+          <label for="email">Correo electrónico <span class="required">*</span></label>
+          <div class="input-wrapper">
+            <svg class="input-icon-left" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+            <input type="email" id="email" name="email" class="has-left-icon" placeholder="usuario@dominio.com" required autocomplete="email" />
+          </div>
+          <span class="error-msg" id="error-email" aria-live="polite"></span>
+        </div>
+
+        <!-- Contraseña y Repetición -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="password">Contraseña <span class="required">*</span></label>
+            <div class="input-wrapper">
+              <svg class="input-icon-left" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              <input type="password" id="password" name="password" class="has-left-icon has-right-icon" placeholder="Mínimo 8 caracteres" required autocomplete="new-password" />
+              <button type="button" class="toggle-password" data-target="password" aria-label="Mostrar contraseña" aria-pressed="false">
+                <svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <svg class="eye-closed hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                  <line x1="1" y1="1" x2="23" y2="23"></line>
+                </svg>
+              </button>
+            </div>
+            <span class="error-msg" id="error-password" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword">Repetir contraseña <span class="required">*</span></label>
+            <div class="input-wrapper">
+              <svg class="input-icon-left" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              <input type="password" id="confirmPassword" name="confirmPassword" class="has-left-icon has-right-icon" placeholder="Repite tu contraseña" required autocomplete="new-password" />
+              <button type="button" class="toggle-password" data-target="confirmPassword" aria-label="Mostrar repetición de contraseña" aria-pressed="false">
+                <svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <svg class="eye-closed hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                  <line x1="1" y1="1" x2="23" y2="23"></line>
+                </svg>
+              </button>
+            </div>
+            <span class="error-msg" id="error-confirmPassword" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <!-- Fecha de nacimiento y Teléfono -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fechaNacimiento">Fecha de nacimiento <span class="required">*</span></label>
+            <div class="input-wrapper">
+              <input type="date" id="fechaNacimiento" name="fechaNacimiento" required autocomplete="bday" />
+            </div>
+            <span class="error-msg" id="error-fechaNacimiento" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="telefono">Teléfono (opcional)</label>
+            <div class="input-wrapper">
+              <input type="tel" id="telefono" name="telefono" placeholder="Ej. 600 123 456" autocomplete="tel" />
+            </div>
+            <span class="error-msg" id="error-telefono" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <!-- Dirección postal -->
+        <div class="form-group">
+          <label for="direccion">Dirección postal <span class="required">*</span></label>
+          <div class="input-wrapper">
+            <svg class="input-icon-left" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <input type="text" id="direccion" name="direccion" class="has-left-icon" placeholder="Calle, número, código postal y localidad" required autocomplete="street-address" />
+          </div>
+          <span class="error-msg" id="error-direccion" aria-live="polite"></span>
+        </div>
+
+        <!-- Aviso Legal RGPD / LOPDGDD -->
+        <div class="rgpd-box">
+          <label class="checkbox-label">
+            <input type="checkbox" id="aceptoRGPD" name="aceptoRGPD" required />
+            <span>
+              He leído y acepto la <a href="#infoRGPD" id="toggleRgpdInfo">Política de Privacidad y Protección de Datos</a> <span class="required">*</span>
+            </span>
+          </label>
+          <div id="infoRGPD" class="rgpd-details">
+            <strong>Información básica sobre Protección de Datos (RGPD y LOPDGDD):</strong><br>
+            • <strong>Responsable:</strong> MiProyectoWeb.<br>
+            • <strong>Finalidad:</strong> Gestionar el alta como usuario registrado, la autenticación y el control de accesos a la plataforma.<br>
+            • <strong>Legitimación:</strong> Consentimiento expreso del interesado.<br>
+            • <strong>Destinatarios:</strong> Los datos se alojan de forma segura en Google Firebase (sin cesión a terceros salvo obligación legal).<br>
+            • <strong>Derechos:</strong> Puedes ejercer tus derechos de acceso, rectificación y supresión escribiendo a privacidad@miproyectoweb.es.
+          </div>
+          <span class="error-msg" id="error-aceptoRGPD" aria-live="polite"></span>
+        </div>
+
+        <button type="submit" id="submitBtn" class="btn-submit">
+          <span>Crear cuenta</span>
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        <p>¿Ya tienes una cuenta? <a href="login.html">Inicia sesión aquí</a></p>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/validaciones.js"></script>
+  <script type="module" src="js/auth-service.js"></script>
+</body>
+</html>

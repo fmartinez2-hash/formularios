@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inicio | Plataforma Web</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <a href="index.html" class="brand">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+          <polyline points="2 17 12 22 22 17"></polyline>
+          <polyline points="2 12 12 17 22 12"></polyline>
+        </svg>
+        <span>MiProyectoWeb</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="index.html" class="nav-link active">Inicio</a>
+        <a href="#servicios" class="nav-link">Servicios</a>
+        <a href="#contacto" class="nav-link">Contacto</a>
+      </nav>
+
+      <!-- Acceso de usuarios en la esquina superior derecha -->
+      <div class="user-actions" id="userActions">
+        <a href="login.html" class="user-icon-btn" aria-label="Iniciar sesión o registrarse" title="Acceso de usuarios">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span class="user-btn-text">Acceso</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container hero-section">
+    <div class="hero-card">
+      <span class="badge">Proyecto Integrador · IA + Firebase</span>
+      <h1>Bienvenido a nuestra aplicación web</h1>
+      <p>
+        Esta es la página base del proyecto. Utiliza el icono situado en la esquina superior derecha
+        para acceder al sistema de autenticación o crear una cuenta nueva.
+      </p>
+      <div class="hero-buttons">
+        <a href="login.html" class="btn-primary">Iniciar sesión</a>
+        <a href="registro.html" class="btn-secondary">Crear cuenta</a>
+      </div>
+      <div id="sessionStatus" class="session-banner hidden" role="status"></div>
+    </div>
+  </main>
+
+  <script type="module" src="js/auth-service.js"></script>
+</body>
+</html>

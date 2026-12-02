@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MiProyectoWeb | Sistema de Registro y Autenticación</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ==========================================================================
+       1. ESTILOS GLOBALES (styles.css)
+       ========================================================================== */
+    :root {
+      --color-primary: #2563EB;
+      --color-primary-hover: #1D4ED8;
+      --color-secondary: #0F172A;
+      --color-bg: #F8FAFC;
+      --color-surface: #FFFFFF;
+      --color-text-muted: #64748B;
+      --color-border: #CBD5E1;
+      --color-success: #16A34A;
+      --color-success-bg: #F0FDF4;
+      --color-error: #DC2626;
+      --color-error-bg: #FEF2F2;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --shadow-card: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--color-bg);
+      color: var(--color-secondary);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Header */
+    .site-header {
+      background-color: var(--color-surface);
+      border-bottom: 1px solid #E2E8F0;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-content {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+      font-size: 1.125rem;
+      color: var(--color-secondary);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .brand svg {
+      color: var(--color-primary);
+    }
+
+    .main-nav {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--color-text-muted);
+      font-weight: 500;
+      font-size: 0.9375rem;
+      transition: color 0.2s ease;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-family: inherit;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--color-primary);
+    }
+
+    /* Botón icono de usuario en esquina superior derecha */
+    .user-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .user-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border);
+      background-color: var(--color-surface);
+      color: var(--color-secondary);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .user-icon-btn:hover {
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+      background-color: #EFF6FF;
+    }
+
+    .user-icon-btn.logged-in {
+      border-color: #BBF7D0;
+      background-color: var(--color-success-bg);
+      color: var(--color-success);
+    }
+
+    .back-link {
+      text-decoration: none;
+      color: var(--color-text-muted);
+      font-size: 0.875rem;
+      font-weight: 500;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .back-link:hover {
+      color: var(--color-primary);
+    }
+
+    /* Hero en index.html */
+    .hero-section {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1.25rem;
+    }
+
+    .hero-card {
+      background: var(--color-surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 2.5rem;
+      max-width: 640px;
+      width: 100%;
+      text-align: center;
+      border: 1px solid #E2E8F0;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: #EFF6FF;
+      color: var(--color-primary);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .hero-card h1 {
+      font-size: 2rem;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-card p {
+      color: var(--color-text-muted);
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary,
+    .btn-secondary,
+    .btn-danger-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 1.4rem;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--color-primary-hover);
+    }
+
+    .btn-secondary {
+      background-color: #FFFFFF;
+      color: var(--color-secondary);
+      border: 1px solid var(--color-border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--color-secondary);
+      background-color: #F8FAFC;
+    }
+
+    .btn-danger-outline {
+      background-color: #FFFFFF;
+      color: var(--color-error);
+      border: 1px solid #FECACA;
+      height: 36px;
+      padding: 0 1rem;
+      font-size: 0.8125rem;
+      margin-top: 0.75rem;
+    }
+
+    .btn-danger-outline:hover {
+      background-color: var(--color-error-bg);
+    }
+
+    .session-banner {
+      margin-top: 1.5rem;
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius-md);
+      background-color: var(--color-success-bg);
+      color: var(--color-success);
+      border: 1px solid #BBF7D0;
+      font-size: 0.875rem;
+      font-weight: 500;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==========================================================================
+       2. ESTILOS DE FORMULARIOS DE REGISTRO Y LOGIN (auth.css)
+       ========================================================================== */
+    .auth-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5rem 1rem;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 440px;
+      background-color: var(--color-surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      border: 1px solid #E2E8F0;
+      padding: 2rem;
+    }
+
+    .auth-card-wide {
+      max-width: 560px;
+    }
+
+    .auth-header {
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .auth-header h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--color-secondary);
+      margin-bottom: 0.4rem;
+    }
+
+    .auth-header p {
+      font-size: 0.9375rem;
+      color: var(--color-text-muted);
+    }
+
+    /* Alertas globales del formulario */
+    .alert {
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-md);
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin-bottom: 1.25rem;
+      border: 1px solid transparent;
+    }
+
+    .alert-error {
+      background-color: var(--color-error-bg);
+      color: var(--color-error);
+      border-color: #FECACA;
+    }
+
+    .alert-success {
+      background-color: var(--color-success-bg);
+      color: var(--color-success);
+      border-color: #BBF7D0;
+    }
+
+    /* Estructura de campos */
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--color-secondary);
+    }
+
+    .required {
+      color: var(--color-error);
+    }
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="date"],
+    input[type="tel"] {
+      width: 100%;
+      height: 44px;
+      padding: 0 12px;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      color: var(--color-secondary);
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    input::placeholder {
+      color: var(--color-text-muted);
+      opacity: 0.8;
+    }
+
+    input.has-left-icon {
+      padding-left: 38px;
+    }
+
+    input.has-right-icon {
+      padding-right: 42px;
+    }
+
+    /* Estado Focus */
+    input:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    /* Estado Error */
+    input.input-error {
+      border-color: var(--color-error);
+      background-color: var(--color-error-bg);
+    }
+
+    input.input-error:focus {
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
+    }
+
+    /* Estado Disabled */
+    input:disabled,
+    button:disabled {
+      background-color: #F1F5F9;
+      cursor: not-allowed;
+      opacity: 0.7;
+    }
+
+    /* Iconos dentro de campos */
+    .input-icon-left {
+      position: absolute;
+      left: 12px;
+      color: var(--color-text-muted);
+      pointer-events: none;
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 8px;
+      background: transparent;
+      border: none;
+      color: var(--color-text-muted);
+      cursor: pointer;
+      padding: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .toggle-password:hover {
+      color: var(--color-secondary);
+      background-color: #F1F5F9;
+    }
+
+    .toggle-password:focus-visible {
+      outline: 2px solid var(--color-primary);
+    }
+
+    .error-msg {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--color-error);
+      min-height: 1.1em;
+    }
+
+    /* Bloque RGPD */
+    .rgpd-box {
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-weight: 400;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+
+    .checkbox-label input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      accent-color: var(--color-primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .checkbox-label a {
+      color: var(--color-primary);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    .rgpd-details {
+      font-size: 0.78rem;
+      color: var(--color-text-muted);
+      line-height: 1.45;
+      padding-top: 0.5rem;
+      margin-top: 0.25rem;
+      border-top: 1px dashed #CBD5E1;
+    }
+
+    /* Botón Submit */
+    .btn-submit {
+      width: 100%;
+      height: 46px;
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--radius-md);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+      margin-top: 0.25rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .btn-submit:hover:not(:disabled) {
+      background-color: var(--color-primary-hover);
+    }
+
+    .btn-submit:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    /* Pie del formulario */
+    .auth-footer {
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid #E2E8F0;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--color-text-muted);
+    }
+
+    .auth-footer a {
+      color: var(--color-primary);
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .auth-footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Barra de navegación rápida de vistas (Preview Switcher) */
+    .preview-switcher {
+      background-color: #0F172A;
+      color: #F8FAFC;
+      padding: 0.5rem 1rem;
+      font-size: 0.8125rem;
+    }
+
+    .preview-switcher-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .preview-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: #94A3B8;
+      font-weight: 500;
+    }
+
+    .preview-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #22C55E;
+      display: inline-block;
+    }
+
+    .preview-tabs {
+      display: flex;
+      gap: 0.35rem;
+    }
+
+    .preview-tab {
+      background: rgba(255, 255, 255, 0.08);
+      color: #CBD5E1;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 6px;
+      padding: 0.28rem 0.7rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .preview-tab:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+    }
+
+    .preview-tab.active {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+      color: #FFFFFF;
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .main-nav {
+        display: none;
+      }
+      .hero-card {
+        padding: 1.75rem 1.25rem;
+      }
+      .hero-card h1 {
+        font-size: 1.5rem;
+      }
+      .auth-card {
+        padding: 1.5rem 1.25rem;
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+        gap: 1.15rem;
+      }
+      .auth-header h1 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra superior de control de vista previa (para cambiar rápidamente entre los 3 HTML) -->
+  <div class="preview-switcher" role="region" aria-label="Selector de vista previa">
+    <div class="preview-switcher-inner">
+      <span class="preview-label">
+        <span class="preview-dot"></span>
+        Vista previa interactiva: <strong id="currentFileLabel" style="color: #fff;">index.html</strong>
+      </span>
+      <div class="preview-tabs">
+        <button type="button" class="preview-tab active" data-view-target="home">Inicio (index.html)</button>
+        <button type="button" class="preview-tab" data-view-target="login">Iniciar sesión (login.html)</button>
+        <button type="button" class="preview-tab" data-view-target="register">Crear cuenta (registro.html)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       CABECERA COMÚN (Se adapta dinámicamente según la vista activa)
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="brand" data-nav="home" role="button" tabindex="0">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+          <polyline points="2 17 12 22 22 17"></polyline>
+          <polyline points="2 12 12 17 22 12"></polyline>
+        </svg>
+        <span>MiProyectoWeb</span>
+      </a>
+
+      <!-- Navegación mostrada en Inicio -->
+      <nav class="main-nav" id="homeNav" aria-label="Navegación principal">
+        <button type="button" class="nav-link active" data-nav="home">Inicio</button>
+        <a href="#servicios" class="nav-link" onclick="event.preventDefault(); navigateTo('home');">Servicios</a>
+        <a href="#contacto" class="nav-link" onclick="event.preventDefault(); navigateTo('home');">Contacto</a>
+      </nav>
+
+      <!-- Acceso de usuarios en esquina superior derecha (vista Inicio) -->
+      <div class="user-actions" id="userActions">
+        <button type="button" class="user-icon-btn" id="headerUserBtn" data-nav="login" aria-label="Iniciar sesión o registrarse" title="Acceso de usuarios">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span class="user-btn-text" id="headerUserBtnText">Acceso</span>
+        </button>
+      </div>
+
+      <!-- Enlace Volver al inicio (vistas Login y Registro) -->
+      <button type="button" class="back-link hidden" id="backHomeBtn" data-nav="home">← Volver al inicio</button>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       VISTA 1: INICIO (index.html)
+       ======================================================================== -->
+  <main id="view-home" class="container hero-section">
+    <div class="hero-card">
+      <span class="badge">Proyecto Integrador · IA + Firebase</span>
+      <h1>Bienvenido a nuestra aplicación web</h1>
+      <p>
+        Esta es la página base del proyecto. Utiliza el icono situado en la esquina superior derecha
+        para acceder al sistema de autenticación o crear una cuenta nueva.
+      </p>
+      <div class="hero-buttons">
+        <button type="button" class="btn-primary" data-nav="login">Iniciar sesión</button>
+        <button type="button" class="btn-secondary" data-nav="register">Crear cuenta</button>
+      </div>
+      
+      <!-- Banner dinámico de estado de sesión -->
+      <div id="sessionStatus" class="session-banner hidden" role="status">
+        <div id="sessionStatusText"></div>
+        <button type="button" id="logoutBtn" class="btn-danger-outline">Cerrar sesión simulada</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       VISTA 2: INICIAR SESIÓN (login.html)
+       ======================================================================== -->
+  <main id="view-login" class="auth-wrapper hidden">
+    <section class="auth-card" aria-labelledby="loginTitle">
+      <div class="auth-header">
+        <h1 id="loginTitle">Iniciar sesión</h1>
+        <p>Introduce tus credenciales para acceder a tu cuenta.</p>
+      </div>
+
+      <div id="loginFormAlert" class="alert hidden" role="alert"></div>
+
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label for="loginEmail">Correo electrónico <span class="required">*</span></label>
+          <div class="input-wrapper">
+            <svg class="input-icon-left" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+            <input type="email" id="loginEmail" name="email" class="has-left-icon" placeholder="usuario@dominio.com" required autocomplete="email" />
+          </div>
+          <span class="error-msg" id="error-loginEmail" aria-live="polite"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="loginPassword">Contraseña <span class="required">*</span></label>
+          <div class="input-wrapper">
+            <svg class="input-icon-left" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <input type="password" id="loginPassword" name="password" class="has-left-icon has-right-icon" placeholder="Tu contraseña" required autocomplete="current-password" />
+            <button type="button" class="toggle-password" data-target="loginPassword" aria-label="Mostrar contraseña" aria-pressed="false">
+              <svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              <svg class="eye-closed hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                <line x1="1" y1="1" x2="23" y2="23"></line>
+              </svg>
+            </button>
+          </div>
+          <span class="error-msg" id="error-loginPassword" aria-live="polite"></span>
+        </div>
+
+        <button type="submit" id="loginSubmitBtn" class="btn-submit">
+          <span>Entrar</span>
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        <p>¿Aún no tienes cuenta? <a data-nav="register" role="button" tabindex="0">Regístrate aquí</a></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       VISTA 3: CREAR CUENTA / REGISTRO (registro.html)
+       ======================================================================== -->
+  <main id="view-register" class="auth-wrapper hidden">
+    <section class="auth-card auth-card-wide" aria-labelledby="registerTitle">
+      <div class="auth-header">
+        <h1 id="registerTitle">Crear una cuenta</h1>
+        <p>Completa tus datos personales para registrarte en la plataforma.</p>
+      </div>
+
+      <div id="registerFormAlert" class="alert hidden" role="alert"></div>
+
+      <form id="registerForm" novalidate>
+        <!-- Nombre y Apellidos -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nombre">Nombre <span class="required">*</span></label>
+            <div class="input-wrapper">
+              <svg class="input-icon-left" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+              <input type="text" id="nombre" name="nombre" class="has-left-icon" placeholder="Ej. Ana" required autocomplete="given-name" />
+            </div>
+            <span class="error-msg" id="error-nombre" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="apellidos">Apellidos <span class="required">*</span></label>
+            <div class="input-wrapper">
+              <input type="text" id="apellidos" name="apellidos" placeholder="Ej. García López" required autocomplete="family-name" />
+            </div>
+            <span class="error-msg" id="error-apellidos" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <!-- Correo electrónico -->
+        <div class="form-group">
+          <label for="email">Correo electrónico <span class="required">*</span></label>
+          <div class="input-wrapper">
+            <svg class="input-icon-left" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+            <input type="email" id="email" name="email" class="has-left-icon" placeholder="usuario@dominio.com" required autocomplete="email" />
+          </div>
+          <span class="error-msg" id="error-email" aria-live="polite"></span>
+        </div>
+
+        <!-- Contraseña y Repetición -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="password">Contraseña <span class="required">*</span></label>
+            <div class="input-wrapper">
+              <svg class="input-icon-left" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              <input type="password" id="password" name="password" class="has-left-icon has-right-icon" placeholder="Mínimo 8 caracteres" required autocomplete="new-password" />
+              <button type="button" class="toggle-password" data-target="password" aria-label="Mostrar contraseña" aria-pressed="false">
+                <svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <svg class="eye-closed hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                  <line x1="1" y1="1" x2="23" y2="23"></line>
+                </svg>
+              </button>
+            </div>
+            <span class="error-msg" id="error-password" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword">Repetir contraseña <span class="required">*</span></label>
+            <div class="input-wrapper">
+              <svg class="input-icon-left" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              <input type="password" id="confirmPassword" name="confirmPassword" class="has-left-icon has-right-icon" placeholder="Repite tu contraseña" required autocomplete="new-password" />
+              <button type="button" class="toggle-password" data-target="confirmPassword" aria-label="Mostrar repetición de contraseña" aria-pressed="false">
+                <svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <svg class="eye-closed hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                  <line x1="1" y1="1" x2="23" y2="23"></line>
+                </svg>
+              </button>
+            </div>
+            <span class="error-msg" id="error-confirmPassword" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <!-- Fecha de nacimiento y Teléfono -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fechaNacimiento">Fecha de nacimiento <span class="required">*</span></label>
+            <div class="input-wrapper">
+              <input type="date" id="fechaNacimiento" name="fechaNacimiento" required autocomplete="bday" />
+            </div>
+            <span class="error-msg" id="error-fechaNacimiento" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="telefono">Teléfono (opcional)</label>
+            <div class="input-wrapper">
+              <input type="tel" id="telefono" name="telefono" placeholder="Ej. 600 123 456" autocomplete="tel" />
+            </div>
+            <span class="error-msg" id="error-telefono" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <!-- Dirección postal -->
+        <div class="form-group">
+          <label for="direccion">Dirección postal <span class="required">*</span></label>
+          <div class="input-wrapper">
+            <svg class="input-icon-left" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <input type="text" id="direccion" name="direccion" class="has-left-icon" placeholder="Calle, número, código postal y localidad" required autocomplete="street-address" />
+          </div>
+          <span class="error-msg" id="error-direccion" aria-live="polite"></span>
+        </div>
+
+        <!-- Aviso Legal RGPD / LOPDGDD -->
+        <div class="rgpd-box">
+          <label class="checkbox-label">
+            <input type="checkbox" id="aceptoRGPD" name="aceptoRGPD" required />
+            <span>
+              He leído y acepto la <a href="#infoRGPD" id="toggleRgpdInfo">Política de Privacidad y Protección de Datos</a> <span class="required">*</span>
+            </span>
+          </label>
+          <div id="infoRGPD" class="rgpd-details">
+            <strong>Información básica sobre Protección de Datos (RGPD y LOPDGDD):</strong><br>
+            • <strong>Responsable:</strong> MiProyectoWeb.<br>
+            • <strong>Finalidad:</strong> Gestionar el alta como usuario registrado, la autenticación y el control de accesos a la plataforma.<br>
+            • <strong>Legitimación:</strong> Consentimiento expreso del interesado.<br>
+            • <strong>Destinatarios:</strong> Los datos se alojan de forma segura en Google Firebase (sin cesión a terceros salvo obligación legal).<br>
+            • <strong>Derechos:</strong> Puedes ejercer tus derechos de acceso, rectificación y supresión escribiendo a privacidad@miproyectoweb.es.
+          </div>
+          <span class="error-msg" id="error-aceptoRGPD" aria-live="polite"></span>
+        </div>
+
+        <button type="submit" id="submitBtn" class="btn-submit">
+          <span>Crear cuenta</span>
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        <p>¿Ya tienes una cuenta? <a data-nav="login" role="button" tabindex="0">Inicia sesión aquí</a></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       LÓGICA DE VALIDACIÓN (validaciones.js) Y NAVEGACIÓN SIMULADA
+       ======================================================================== -->
+  <script>
+    const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+    // Estado simulado de sesión de usuario para la vista previa
+    let currentUser = null;
+
+    /**
+     * Cambia entre las vistas 'home', 'login' y 'register' sin recargar
+     */
+    function navigateTo(viewName) {
+      const views = {
+        home: document.getElementById("view-home"),
+        login: document.getElementById("view-login"),
+        register: document.getElementById("view-register")
+      };
+
+      const fileLabels = {
+        home: "index.html",
+        login: "login.html",
+        register: "registro.html"
+      };
+
+      // Mostrar/ocultar secciones principales
+      Object.keys(views).forEach((key) => {
+        if (views[key]) {
+          views[key].classList.toggle("hidden", key !== viewName);
+        }
+      });
+
+      // Actualizar cabecera según la vista activa
+      const isHome = viewName === "home";
+      document.getElementById("homeNav").classList.toggle("hidden", !isHome);
+      document.getElementById("userActions").classList.toggle("hidden", !isHome);
+      document.getElementById("backHomeBtn").classList.toggle("hidden", isHome);
+
+      // Actualizar pestañas de la barra de vista previa
+      document.getElementById("currentFileLabel").textContent = fileLabels[viewName] || "index.html";
+      document.querySelectorAll(".preview-tab").forEach((tab) => {
+        tab.classList.toggle("active", tab.getAttribute("data-view-target") === viewName);
+      });
+
+      // Limpiar alertas previas al cambiar de vista
+      hideAlert("loginFormAlert");
+      hideAlert("registerFormAlert");
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /**
+     * Actualiza la UI de Inicio cuando hay una sesión simulada activa
+     */
+    function updateSessionUI() {
+      const sessionBanner = document.getElementById("sessionStatus");
+      const sessionText = document.getElementById("sessionStatusText");
+      const headerBtn = document.getElementById("headerUserBtn");
+      const headerBtnText = document.getElementById("headerUserBtnText");
+
+      if (currentUser) {
+        sessionBanner.classList.remove("hidden");
+        sessionText.innerHTML = `<strong>Sesión activa:</strong> Bienvenido/a, ${currentUser.nombre} (${currentUser.email})`;
+        headerBtn.classList.add("logged-in");
+        headerBtnText.textContent = currentUser.nombre;
+      } else {
+        sessionBanner.classList.add("hidden");
+        sessionText.textContent = "";
+        headerBtn.classList.remove("logged-in");
+        headerBtnText.textContent = "Acceso";
+      }
+    }
+
+    /**
+     * Inicializa los botones de mostrar/ocultar contraseña
+     */
+    function initPasswordToggles() {
+      const toggleButtons = document.querySelectorAll(".toggle-password");
+
+      toggleButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.getAttribute("data-target");
+          const input = document.getElementById(targetId);
+          if (!input) return;
+
+          const isPassword = input.type === "password";
+          input.type = isPassword ? "text" : "password";
+
+          const eyeOpen = btn.querySelector(".eye-open");
+          const eyeClosed = btn.querySelector(".eye-closed");
+
+          if (eyeOpen && eyeClosed) {
+            eyeOpen.classList.toggle("hidden", isPassword);
+            eyeClosed.classList.toggle("hidden", !isPassword);
+          }
+
+          btn.setAttribute("aria-pressed", String(isPassword));
+          btn.setAttribute("aria-label", isPassword ? "Ocultar contraseña" : "Mostrar contraseña");
+        });
+      });
+    }
+
+    /**
+     * Muestra u oculta un mensaje de error asociado a un campo concreto
+     */
+    function setFieldError(inputId, message) {
+      const input = document.getElementById(inputId);
+      const errorEl = document.getElementById(`error-${inputId}`);
+
+      if (input && input.type !== "checkbox") {
+        if (message) {
+          input.classList.add("input-error");
+          input.setAttribute("aria-invalid", "true");
+        } else {
+          input.classList.remove("input-error");
+          input.removeAttribute("aria-invalid");
+        }
+      }
+
+      if (errorEl) {
+        errorEl.textContent = message || "";
+      }
+    }
+
+    function showAlert(alertId, message, type = "error") {
+      const alertEl = document.getElementById(alertId);
+      if (!alertEl) return;
+      alertEl.textContent = message;
+      alertEl.className = `alert ${type === "success" ? "alert-success" : "alert-error"}`;
+    }
+
+    function hideAlert(alertId) {
+      const alertEl = document.getElementById(alertId);
+      if (!alertEl) return;
+      alertEl.className = "alert hidden";
+      alertEl.textContent = "";
+    }
+
+    /**
+     * Valida todos los campos del formulario de registro
+     */
+    function validateRegisterForm() {
+      let isValid = true;
+
+      const nombre = document.getElementById("nombre").value.trim();
+      const apellidos = document.getElementById("apellidos").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const confirmPassword = document.getElementById("confirmPassword").value;
+      const fechaNacimiento = document.getElementById("fechaNacimiento").value;
+      const direccion = document.getElementById("direccion").value.trim();
+      const aceptoRGPD = document.getElementById("aceptoRGPD").checked;
+
+      if (!nombre) {
+        setFieldError("nombre", "El nombre es obligatorio.");
+        isValid = false;
+      } else {
+        setFieldError("nombre", "");
+      }
+
+      if (!apellidos) {
+        setFieldError("apellidos", "Los apellidos son obligatorios.");
+        isValid = false;
+      } else {
+        setFieldError("apellidos", "");
+      }
+
+      if (!email) {
+        setFieldError("email", "Introduce tu correo electrónico.");
+        isValid = false;
+      } else if (!EMAIL_REGEX.test(email)) {
+        setFieldError("email", "El formato del correo electrónico no es válido.");
+        isValid = false;
+      } else {
+        setFieldError("email", "");
+      }
+
+      if (!password) {
+        setFieldError("password", "Debes establecer una contraseña.");
+        isValid = false;
+      } else if (password.length < 8) {
+        setFieldError("password", "La contraseña debe tener al menos 8 caracteres.");
+        isValid = false;
+      } else {
+        setFieldError("password", "");
+      }
+
+      if (!confirmPassword) {
+        setFieldError("confirmPassword", "Repite la contraseña para confirmarla.");
+        isValid = false;
+      } else if (password !== confirmPassword) {
+        setFieldError("confirmPassword", "Las contraseñas no coinciden.");
+        isValid = false;
+      } else {
+        setFieldError("confirmPassword", "");
+      }
+
+      if (!fechaNacimiento) {
+        setFieldError("fechaNacimiento", "Indica tu fecha de nacimiento.");
+        isValid = false;
+      } else {
+        const fecha = new Date(fechaNacimiento);
+        const hoy = new Date();
+        if (fecha >= hoy) {
+          setFieldError("fechaNacimiento", "La fecha de nacimiento debe ser anterior a hoy.");
+          isValid = false;
+        } else {
+          setFieldError("fechaNacimiento", "");
+        }
+      }
+
+      if (!direccion) {
+        setFieldError("direccion", "La dirección postal es obligatoria.");
+        isValid = false;
+      } else {
+        setFieldError("direccion", "");
+      }
+
+      if (!aceptoRGPD) {
+        setFieldError("aceptoRGPD", "Debes aceptar la política de privacidad para registrarte.");
+        isValid = false;
+      } else {
+        setFieldError("aceptoRGPD", "");
+      }
+
+      return isValid;
+    }
+
+    /**
+     * Valida los campos del formulario de login
+     */
+    function validateLoginForm() {
+      let isValid = true;
+
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPassword").value;
+
+      if (!email) {
+        setFieldError("loginEmail", "Introduce tu correo electrónico.");
+        isValid = false;
+      } else if (!EMAIL_REGEX.test(email)) {
+        setFieldError("loginEmail", "El formato del correo electrónico no es válido.");
+        isValid = false;
+      } else {
+        setFieldError("loginEmail", "");
+      }
+
+      if (!password) {
+        setFieldError("loginPassword", "Introduce tu contraseña.");
+        isValid = false;
+      } else {
+        setFieldError("loginPassword", "");
+      }
+
+      return isValid;
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      initPasswordToggles();
+
+      // Navegación desde botones y enlaces con data-nav
+      document.querySelectorAll("[data-nav]").forEach((el) => {
+        el.addEventListener("click", (e) => {
+          e.preventDefault();
+          const target = el.getAttribute("data-nav");
+          navigateTo(target);
+        });
+      });
+
+      // Navegación desde pestañas superiores de vista previa
+      document.querySelectorAll(".preview-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          navigateTo(tab.getAttribute("data-view-target"));
+        });
+      });
+
+      // Desplegable informativo de RGPD en registro
+      const toggleRgpdLink = document.getElementById("toggleRgpdInfo");
+      const infoRgpdBox = document.getElementById("infoRGPD");
+      if (toggleRgpdLink && infoRgpdBox) {
+        toggleRgpdLink.addEventListener("click", (e) => {
+          e.preventDefault();
+          infoRgpdBox.classList.toggle("hidden");
+        });
+      }
+
+      // Validación en tiempo real al escribir después de un error
+      const allInputs = document.querySelectorAll("input");
+      allInputs.forEach((input) => {
+        const eventType = input.type === "checkbox" || input.type === "date" ? "change" : "input";
+        input.addEventListener(eventType, () => {
+          if (input.classList.contains("input-error") || input.id === "aceptoRGPD") {
+            if (input.closest("#loginForm")) {
+              validateLoginForm();
+            } else if (input.closest("#registerForm")) {
+              validateRegisterForm();
+            }
+          }
+        });
+      });
+
+      // Envío simulado de Login
+      const loginForm = document.getElementById("loginForm");
+      loginForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        hideAlert("loginFormAlert");
+
+        if (!validateLoginForm()) {
+          showAlert("loginFormAlert", "Por favor, corrige los errores señalados antes de continuar.", "error");
+          return;
+        }
+
+        const email = document.getElementById("loginEmail").value.trim();
+        const submitBtn = document.getElementById("loginSubmitBtn");
+        submitBtn.disabled = true;
+        submitBtn.querySelector("span").textContent = "Verificando credenciales...";
+
+        setTimeout(() => {
+          submitBtn.disabled = false;
+          submitBtn.querySelector("span").textContent = "Entrar";
+
+          // Extraer nombre legible del correo si no había usuario registrado previo
+          const inferredName = currentUser && currentUser.email === email
+            ? currentUser.nombre
+            : email.split("@")[0].replace(/[._-]/g, " ").replace(/\b\w/g, (l) => l.toUpperCase());
+
+          currentUser = { nombre: inferredName, email };
+          updateSessionUI();
+          showAlert("loginFormAlert", "¡Autenticación correcta! Redirigiendo al inicio...", "success");
+
+          setTimeout(() => {
+            loginForm.reset();
+            navigateTo("home");
+          }, 900);
+        }, 600);
+      });
+
+      // Envío simulado de Registro
+      const registerForm = document.getElementById("registerForm");
+      registerForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        hideAlert("registerFormAlert");
+
+        if (!validateRegisterForm()) {
+          showAlert("registerFormAlert", "Revisa los campos obligatorios marcados en rojo.", "error");
+          return;
+        }
+
+        const nombre = document.getElementById("nombre").value.trim();
+        const apellidos = document.getElementById("apellidos").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const submitBtn = document.getElementById("submitBtn");
+
+        submitBtn.disabled = true;
+        submitBtn.querySelector("span").textContent = "Registrando usuario...";
+
+        setTimeout(() => {
+          submitBtn.disabled = false;
+          submitBtn.querySelector("span").textContent = "Crear cuenta";
+
+          currentUser = {
+            nombre: `${nombre} ${apellidos}`,
+            email
+          };
+          updateSessionUI();
+          showAlert("registerFormAlert", "¡Cuenta creada correctamente en Firebase (simulado)! Redirigiendo al inicio...", "success");
+
+          setTimeout(() => {
+            registerForm.reset();
+            navigateTo("home");
+          }, 1000);
+        }, 700);
+      });
+
+      // Cerrar sesión simulada
+      document.getElementById("logoutBtn").addEventListener("click", () => {
+        currentUser = null;
+        updateSessionUI();
+      });
+    });
+  </script>
+</body>
+</html>
